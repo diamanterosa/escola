@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Envio de E-mail</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRjysFIjBRZETYw1H0OUAw7D9Xmi9tF3BoswfeSskL5fdGw9-IDsmxG_U&s=10') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Camada escura para contraste */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 20px;
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+      width: 400px;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      z-index: 1;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      opacity: 0.9;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 5px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: #4da3ff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .fixed-email {
+      background: rgba(255,255,255,0.15);
+      cursor: not-allowed;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(90deg, #4da3ff, #1e90ff);
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #1e90ff, #4da3ff);
+    }
+
+    .fake-alert {
+      display: none;
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #90ee90;
+    }
+
+    /* Marca d'água */
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 4rem;
+      color: rgba(255,255,255,0.08);
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark"></div>
+
+  <div class="container">
+    <h2>Enviar E-mail</h2>
+    <form onsubmit="return false;">
+      <!-- Remetente fixo -->
+      <div class="field">
+        <label>De</label>
+        <input type="text" value="diretoria@mmsdiretoria.mx" class="fixed-email" readonly>
+      </div>
+
+      <!-- Destinatário -->
+      <div class="field">
+        <label>Para</label>
+        <input type="email" id="to" placeholder="Digite o e-mail do destinatário" required>
+      </div>
+
+      <!-- Título -->
+      <div class="field">
+        <label>Título</label>
+        <input type="text" id="subject" placeholder="Digite o título do e-mail" required>
+      </div>
+
+      <!-- Mensagem -->
+      <div class="field">
+        <label>Mensagem</label>
+        <textarea id="message" placeholder="Digite a mensagem..." required></textarea>
+      </div>
+
+      <button class="btn" onclick="Enviar Email()">Enviar E-mail</button>
+      <div class="" id="">
+        ✅ Email Enviado com Sucesso
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function enviarFake() {
+      const to = document.getElementById('to').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const alerta = document.getElementById('alertaFake');
+
+      if (!to || !subject || !message) {
+        alert("Preencha todos os campos antes de enviar.");
+        return;
+      }
+
+      alerta.style.display = 'block';
+      setTimeout(() => {
+        alerta.style.display = 'none';
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
